@@ -36,7 +36,7 @@ const ProjectsSection = forwardRef<HTMLElement, object>(
     // UI
     // -----------------------------
     return (
-      <section id="projects" ref={ref}>
+      <section id="projects" ref={ref} className="bg-primary-light">
         <div className="max-w-5xl mx-auto px-6 py-8 md:py-14">
           {/* HEADER */}
           <div className="text-center mb-8 md:mb-12">
