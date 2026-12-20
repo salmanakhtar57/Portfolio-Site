@@ -28,6 +28,7 @@ export default function Navbar({
   const navItems = [
     "Home",
     "About",
+    "Work",
     "Projects",
     ...(portfolioForJob ? [] : ["Services"]),
   ];

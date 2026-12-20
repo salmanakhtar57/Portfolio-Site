@@ -22,13 +22,6 @@ export interface ExperienceItem {
   period?: string; // Optional: e.g., "2022 - Present"
 }
 
-export interface EducationItem {
-  degree: string;
-  institution: string;
-  description?: string; // Optional: additional details
-  period?: string; // Optional: e.g., "2018 - 2022"
-}
-
 export interface AboutData {
   // Personal Info
   name: string;
@@ -53,27 +46,15 @@ export interface AboutData {
     skills: string[];
     interests: string[];
     highlightedAboutRole: string[];
-    aboutCTA: string;
     aboutSecondaryCTA?: {
       text: string;
       icon?: string; // optional
       onClick?: () => void; // optional
     };
-    // Personal story config (optional for template users)
-    personalStory?: {
-      id: number; // for badge or ordering
-      title: string; // blog title
-      description: string; // short preview
-      imageUrl: string; // small image for card
-      link: string; // blog URL
-    };
   };
 
   // Experience Section (Career)
   experience: ExperienceItem[];
-
-  // Education Section (Academic)
-  education?: EducationItem[]; // Optional: can be omitted
 
   // Personal
 
@@ -147,7 +128,6 @@ const aboutData: AboutData = {
       "Scalable API Developer",
       "Django / FastAPI Developer",
     ],
-    aboutCTA: "View my Journey",
     // aboutSecondaryCTA: {
     //   text: "Connect on",
     //   icon: "ri-linkedin-box-fill",
@@ -160,34 +140,25 @@ const aboutData: AboutData = {
   // ---------- Work Experience ----------
   experience: [
     {
-      role: "Python Backend Developer",
-      company: "WanderCode - Lahore, Pakistan",
+      role: "Python Developer",
+      company: "WanderCode",
       description:
         "Building scalable backend systems using Python and Django, developing RESTful APIs, AI-driven features, third-party integrations, and optimized database architectures for modern web applications.",
       period: "Dec 2025 - Present",
     },
     {
       role: "Python Developer",
-      company: "DevPandas - Lahore, Pakistan",
+      company: "DevPandas",
       description:
         "Worked on Python development projects, building robust backend solutions and implementing efficient APIs for various client applications.",
       period: "Dec 2024 - Nov 2025",
     },
     {
       role: "Back End Developer",
-      company: "Get AI Chatbots - Lahore, Pakistan",
+      company: "Get AI Chatbots",
       description:
         "Developed AI-powered chatbot solutions, implemented RESTful APIs, and integrated LangChain for advanced conversational AI capabilities.",
       period: "Dec 2023 - Nov 2024",
-    },
-  ],
-  // ---------- Education ----------
-  education: [
-    {
-      degree: "BSCS",
-      institution: "COMSATS University",
-      description: "Computer Science",
-      period: "2019 - 2023", // Optional
     },
   ],
 

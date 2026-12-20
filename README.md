@@ -38,7 +38,7 @@ This repository is a **modified version** of an existing open-source portfolio t
 
 The following changes were made to the original template:
 
-- **Content & Data** — Replaced all placeholder content with my own: bio, experience, education, projects, and contact info
+- **Content & Data** — Replaced all placeholder content with my own: bio, experience, projects, and contact info
 - **Resume Download** — Replaced the Google Drive resume link with a locally hosted PDF for direct download (no third-party dependency)
 - **TypeScript Fixes** — Made optional fields (`secondaryCtaText`, `highlightsFromTopText`) properly typed to prevent build errors when those fields are unused
 - **Hero Section** — Redesigned as a "Hi, I'm Salman" greeting with a typewriter effect cycling through my roles (Backend/Django/FastAPI/Python Developer), a circular profile photo, and a full-viewport layout so the About section only appears on scroll
@@ -58,7 +58,7 @@ These features are part of the original template:
 
 - **Hero Section** — Animated heading and quick work showcase
 - **Navbar** — Configurable links for job seekers or freelancers
-- **About Section** — Role highlights and a "View My Story" journey modal
+- **About Section** — Role highlights and a work experience timeline
 - **Projects Section** — Expandable project list and case study pages
 - **Service Section** — Shown when the portfolio is set up for freelancing
 - **Contact Section** — Email, location, social icons, and a contact form

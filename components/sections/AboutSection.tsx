@@ -1,17 +1,15 @@
 "use client";
 
-import { forwardRef, Ref, useState } from "react";
+import { forwardRef, Ref } from "react";
 import Heading from "../ui/Heading";
 import { SimplePara } from "../ui/SubHeadingContainer";
 import Button from "../ui/Button";
-import JourneyModal from "../modals/JourneyModal";
 import aboutData from "@/config/user-data/about";
 import { Reveal, Stagger, StaggerItem } from "../motion/Reveal";
 
 const AboutSection = forwardRef<HTMLElement, object>(
   (props, ref: Ref<HTMLElement>) => {
     const { aboutMe } = aboutData;
-    const [isModalOpen, setIsModalOpen] = useState(false);
 
     const renderParagraph = (text: string, index: number) => {
       const regex = /(\{[^}]+\})/;
@@ -69,17 +67,9 @@ const AboutSection = forwardRef<HTMLElement, object>(
               </Stagger>
             </Reveal>
 
-            <Reveal delay={0.3}>
-              <div className="flex flex-wrap gap-2 justify-center">
-                <Button
-                  onClick={() => {
-                    setIsModalOpen(true);
-                  }}
-                  className="mt-2"
-                >
-                  {aboutMe.aboutCTA}
-                </Button>
-                {aboutMe.aboutSecondaryCTA && (
+            {aboutMe.aboutSecondaryCTA && (
+              <Reveal delay={0.3}>
+                <div className="flex flex-wrap gap-2 justify-center">
                   <Button
                     variant={"secondary"}
                     onClick={aboutMe.aboutSecondaryCTA.onClick}
@@ -90,16 +80,13 @@ const AboutSection = forwardRef<HTMLElement, object>(
                       className={`${aboutMe.aboutSecondaryCTA.icon} text-2xl align-middle`}
                     ></i>
                   </Button>
-                )}
-              </div>
-            </Reveal>
+                </div>
+              </Reveal>
+            )}
+
           </div>
         </section>
 
-        <JourneyModal
-          isOpen={isModalOpen}
-          onClose={() => setIsModalOpen(false)}
-        />
       </>
     );
   },

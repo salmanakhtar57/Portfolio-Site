@@ -8,6 +8,7 @@ export default function BottomNav({
   const navItems = [
     "Home",
     "About",
+    "Work",
     "Projects",
     ...(portfolioForJob ? [] : ["Services"]),
   ];

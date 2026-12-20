@@ -46,7 +46,7 @@ The portfolio is **completely customizable** through these key files:
 
 ```
 config/user-data/          ← All your content lives here
-├── about.ts              ← Hero, About, Experience, Education, Contact
+├── about.ts              ← Hero, About, Experience, Contact
 ├── projects.ts           ← Portfolio projects display
 ├── services.ts           ← Services you offer
 └── case-study/           ← Detailed project case studies
@@ -71,7 +71,7 @@ This is the **most important** file. It controls:
 - ✅ Your name and title
 - ✅ Hero headline and CTAs
 - ✅ About me section with paragraphs
-- ✅ Experience and Education
+- ✅ Experience
 - ✅ Skills and interests
 - ✅ Social links
 - ✅ Contact information
@@ -117,10 +117,9 @@ const aboutData: AboutData = {
     skills: ["React", "TypeScript", "Node.js"],
     interests: ["Open Source", "Tech Writing"],
     highlightedAboutRole: ["Your", "Main", "Roles"],
-    aboutCTA: "Button Text", // this button will open experience and education modal
   },
 
-  // Experience (jobs you've had)
+  // Experience (jobs you've had) - shown on the main page under About
   experience: [
     {
       role: "Frontend Developer",
@@ -129,15 +128,6 @@ const aboutData: AboutData = {
       period: "2023 - Present",
     },
     // Add more experiences
-  ],
-
-  // Education (optional)
-  education: [
-    {
-      degree: "Bachelor of Science",
-      institution: "University Name",
-      period: "2018 - 2022",
-    },
   ],
 
   // Hobbies/Personal Interests
@@ -355,7 +345,6 @@ interface AboutData {
     skills: string[];
     interests: string[];
     highlightedAboutRole: string[];
-    aboutCTA: string;
     aboutSecondaryCTA?: {
       text: string;
       icon?: string;
@@ -364,7 +353,6 @@ interface AboutData {
   };
 
   experience: ExperienceItem[];
-  education?: EducationItem[];
   hobbies: HobbiesItem[];
   socialLinks: SocialLink[];
 

@@ -3,6 +3,7 @@ import BottomNav from "@/components/BottomNav";
 import Navbar from "@/components/Navbar";
 import AboutSection from "@/components/sections/AboutSection";
 import ContactSection from "@/components/sections/ContactSection";
+import ExperienceSection from "@/components/sections/ExperienceSection";
 import HeroSection from "@/components/sections/HeroSection";
 import ProjectsSection from "@/components/sections/ProjectsSection";
 import ServicesSection from "@/components/sections/ServicesSection";
@@ -13,6 +14,7 @@ import { useRef } from "react";
 export default function HomePage() {
   const homeRef = useRef<HTMLElement>(null);
   const aboutRef = useRef<HTMLElement>(null);
+  const workRef = useRef<HTMLElement>(null);
   const projectsRef = useRef<HTMLElement>(null);
   const skillsRef = useRef<HTMLElement>(null);
 
@@ -22,6 +24,7 @@ export default function HomePage() {
         sectionRefs={{
           Home: homeRef,
           About: aboutRef,
+          Work: workRef,
           Projects: projectsRef,
           Skills: skillsRef,
         }}
@@ -32,6 +35,8 @@ export default function HomePage() {
 
       <AboutSection ref={aboutRef} />
 
+      <ExperienceSection ref={workRef} />
+
       <ProjectsSection ref={projectsRef} />
 
       {!portfolioForJob && <ServicesSection ref={skillsRef} />}
@@ -41,6 +46,7 @@ export default function HomePage() {
         sectionRefs={{
           Home: homeRef,
           About: aboutRef,
+          Work: workRef,
           Projects: projectsRef,
           Skills: skillsRef,
         }}
