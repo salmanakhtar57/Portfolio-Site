@@ -2,13 +2,12 @@
 
 import Image from "next/image";
 import { Star } from "phosphor-react";
-import Button from "../ui/Button";
 import SubHeadingContainer from "../ui/SubHeadingContainer";
 import Typewriter from "../ui/Typewriter";
 import aboutData from "@/config/user-data/about";
 import { forwardRef, Ref } from "react";
 import { highlightText } from "@/helpers/text-helper";
-import { Reveal, Stagger, StaggerItem, TextReveal } from "../motion/Reveal";
+import { Reveal, TextReveal } from "../motion/Reveal";
 
 const HeroSection = forwardRef<HTMLElement, { portfolioForJob: boolean }>(
   ({ portfolioForJob }, ref: Ref<HTMLElement>) => {
@@ -114,23 +113,6 @@ const HeroSection = forwardRef<HTMLElement, { portfolioForJob: boolean }>(
                 <p className="md:text-xl font-serif text-black-light max-w-xl">
                   <TextReveal text={hero.heroPara} delay={0.24} />
                 </p>
-              </Reveal>
-
-              {/* CTA Buttons */}
-              <Reveal delay={0.34}>
-                <Stagger className="flex justify-center md:justify-start gap-4">
-                  {hero.primaryCtaText && hero.primaryCtaLink && (
-                    <StaggerItem>
-                      <a
-                        href={hero.primaryCtaLink}
-                        download
-                        rel="noopener noreferrer"
-                      >
-                        <Button variant="primary">{hero.primaryCtaText}</Button>
-                      </a>
-                    </StaggerItem>
-                  )}
-                </Stagger>
               </Reveal>
             </div>
 

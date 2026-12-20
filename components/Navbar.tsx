@@ -6,7 +6,6 @@ import { useState, useEffect, RefObject } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { ArrowLeft } from "phosphor-react";
 import ContactModal from "./modals/ContactModal";
-import ThemeToggle from "./ui/ThemeToggle";
 
 export type NavbarProps = {
   sectionRefs?: Record<string, RefObject<HTMLElement | null>>;
@@ -105,41 +104,56 @@ export default function Navbar({
         className={`${fixed && "fixed top-0 z-50"} w-full  ${navBgOpacity}`}
       >
         <div className="container mx-auto  px-4 py-3 flex justify-between items-center max-w-7xl">
-          {/* Logo */}
+          {/* Home */}
           <button
             onClick={goHome}
-            className="text-xl font-semibold tracking-wider font-sans"
+            className="px-4 py-2 font-medium text-sm md:text-base text-foreground transition-colors duration-300 hover:text-primary"
           >
-            {aboutData?.name || "My Portfolio"}
+            Home
           </button>
 
-          <div className="flex items-center gap-6 md:gap-10">
+          <div className="flex items-center gap-6 md:gap-4">
             {/* Navigation */}
             <nav className="hidden md:flex space-x-4">
               {showNavLinks &&
-                navItems.map((item) => (
-                  <button
-                    key={item}
-                    onClick={() => scrollTo(item.toLowerCase())}
-                    className={`relative px-4 py-2 rounded-full font-medium text-sm md:text-base transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.01] after:absolute after:left-3 after:right-3 after:-bottom-0.5 after:h-px after:origin-center after:scale-x-0 after:bg-primary/40 after:transition-transform after:duration-300 hover:after:scale-x-100 ${
-                      activeNav === item
-                        ? "glass-btn text-foreground border border-gray-200"
-                        : "text-foreground  font-medium hover:bg-primary-light hover:text-primary"
-                    }`}
-                  >
-                    {item}
-                  </button>
-                ))}
+                navItems
+                  .filter((item) => item !== "Home")
+                  .map((item) => (
+                    <button
+                      key={item}
+                      onClick={() => scrollTo(item.toLowerCase())}
+                      className={`px-4 py-2 font-medium text-sm md:text-base transition-colors duration-300 hover:text-primary ${
+                        activeNav === item ? "text-primary" : "text-foreground"
+                      }`}
+                    >
+                      {item}
+                    </button>
+                  ))}
             </nav>
             <div className="flex items-center gap-2 md:gap-4">
               {backToProjects && (
                 <Button onClick={goToProjects} variant="secondary">
                   <ArrowLeft size={18} weight="bold" />
-                  Back <span className="hidden md:inline-block">to Projects</span>
+                  Back{" "}
+                  <span className="hidden md:inline-block">to Projects</span>
                 </Button>
               )}
-              <ThemeToggle />
-              <Button onClick={() => setIsContactOpen(true)}>Contact</Button>
+              <button
+                onClick={() => setIsContactOpen(true)}
+                className="px-2 py-2 font-medium text-sm md:text-base text-foreground transition-colors duration-300 hover:text-primary md:px-4"
+              >
+                Contact
+              </button>
+              {aboutData.hero.primaryCtaLink && (
+                <a
+                  href={aboutData.hero.primaryCtaLink}
+                  download
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center rounded-full border border-primary px-4 py-1.5 text-sm font-semibold text-primary transition-colors duration-300 hover:bg-primary hover:text-white md:text-base"
+                >
+                  Resume
+                </a>
+              )}
             </div>
           </div>
         </div>

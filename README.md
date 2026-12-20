@@ -45,8 +45,8 @@ The following changes were made to the original template:
 - **About Section** — Simplified to a single centered column (photo removed) for better readability
 - **Projects** — Replaced all sample/template projects with my own: [Notes App](https://github.com/salmanakhtar57/Notes-App) and [OneSpace](https://github.com/salmanakhtar57/OneSpace), shown as icon-based cards linking directly to GitHub (no case-study pages yet); removed the category filter since it no longer applies
 - **Contact Section** — Removed the "Book a Call" Calendly button (was linked to the original author's calendar)
-- **Navbar** — Shows my full name, nav links grouped next to the Contact button, and a light/dark theme toggle
-- **Theme** — Site now always defaults to light mode for new visitors (previously followed OS/browser preference); dark mode is available via the navbar toggle and remembered across visits
+- **Navbar** — Shows my full name, plain-text nav links and Contact, plus an outlined Resume download button
+- **Theme** — Light/dark theme follows the visitor's OS/browser setting automatically (no manual toggle)
 - **SEO Metadata** — Title, description, keywords, and Open Graph tags updated to reflect me and my stack instead of the original author (see note in [Deployment Status](#deployment-status) about the URLs still in there)
 - **Social Links** — Updated all social links to my profiles (LinkedIn, GitHub, Medium, Twitter, Instagram)
 
