@@ -29,7 +29,7 @@ export default function Navbar({
     "Home",
     "About",
     "Projects",
-    portfolioForJob ? "Skills" : "Services",
+    ...(portfolioForJob ? [] : ["Services"]),
   ];
   const [activeNav, setActiveNav] = useState("Home"); // Track active link
   const [isContactOpen, setIsContactOpen] = useState(false);

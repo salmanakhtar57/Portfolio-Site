@@ -49,7 +49,6 @@ config/user-data/          ← All your content lives here
 ├── about.ts              ← Hero, About, Experience, Education, Contact
 ├── projects.ts           ← Portfolio projects display
 ├── services.ts           ← Services you offer
-├── skills.ts             ← Technical skills with ring visualization
 └── case-study/           ← Detailed project case studies
     ├── cherished-lives.ts
     ├── leadlyft.ts
@@ -82,7 +81,7 @@ This is the **most important** file. It controls:
 For Job or Freelancing
 
 ```typescript
-export const portfolioForJob = true; // if false that will show service section instead of skills section
+export const portfolioForJob = true; // if false that will show the services section
 ```
 
 About data
@@ -226,38 +225,7 @@ export const services: ServiceItem[] = [
 
 ---
 
-### Step 4: Customize Skills
-
-**File**: [config/user-data/skills.ts](./config/user-data/skills.ts)
-
-This file creates the interactive skills visualization with 3 rings (inner, mid, outer).
-
-#### Understanding the Skills Structure:
-
-```typescript
-const BASE_SKILLS: Omit<Skill, "angle">[] = [
-  {
-    id: "react",
-    label: "React", // Short label for display
-    name: "React", // Full name
-    tags: ["Hooks", "Components", "JSX"], // Skills/subtags
-    cat: ["frontend"], // Category: frontend, backend, tools, language
-    ring: "inner", // Ring position: inner (core), mid, outer (learning)
-    Icon: ReactIcon, // Icon component
-    color: "#61DAFB", // Optional: custom color
-  },
-];
-```
-
-**Ring Placement Guide**:
-
-- **Inner Ring**: Core skills you use daily
-- **Mid Ring**: Important skills, less frequently used
-- **Outer Ring**: Learning or emerging skills
-
----
-
-### Step 5: Add Project Case Studies
+### Step 4: Add Project Case Studies
 
 **File**: [config/user-data/case-study/](./config/user-data/case-study/)
 
@@ -496,7 +464,6 @@ NEXT_PUBLIC_BASE_URL=https://yourportfolio.com
 - [ ] **Update `about.ts`** with your name, title, and bio
 - [ ] **Add your projects** to `projects.ts`
 - [ ] **Update services** in `services.ts` (optional if not a service provider)
-- [ ] **Configure skills** in `skills.ts`
 - [ ] **Add case studies** (optional, for detailed projects)
 - [ ] **Set up `.env.local`** with Resend API key
 - [ ] **Replace images** with your own (in `public/` folders)

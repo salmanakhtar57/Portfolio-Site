@@ -6,7 +6,6 @@ import ContactSection from "@/components/sections/ContactSection";
 import HeroSection from "@/components/sections/HeroSection";
 import ProjectsSection from "@/components/sections/ProjectsSection";
 import ServicesSection from "@/components/sections/ServicesSection";
-import SkillsSection from "@/components/sections/SkillsSection";
 import Footer from "@/components/ui/Footer";
 import { portfolioForJob } from "@/config/user-data/about";
 import { useRef } from "react";
@@ -35,11 +34,7 @@ export default function HomePage() {
 
       <ProjectsSection ref={projectsRef} />
 
-      {!portfolioForJob ? (
-        <ServicesSection ref={skillsRef} />
-      ) : (
-        <SkillsSection ref={skillsRef} />
-      )}
+      {!portfolioForJob && <ServicesSection ref={skillsRef} />}
 
       <Footer portfolioForJob={portfolioForJob} />
       <BottomNav

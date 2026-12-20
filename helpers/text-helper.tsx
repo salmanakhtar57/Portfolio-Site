@@ -1,11 +1,5 @@
 import React from "react";
 
-export const capitalFirstLetter = (word: string) => {
-  const firstChar = word.slice(0, 1).toUpperCase();
-  const allCharsExcept1st = word.slice(1);
-  return firstChar + allCharsExcept1st;
-};
-
 export const highlightText = (
   text: string | undefined,
   highlightColor: string,

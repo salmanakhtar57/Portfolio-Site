@@ -38,12 +38,11 @@ This repository is a **modified version** of an existing open-source portfolio t
 
 The following changes were made to the original template:
 
-- **Content & Data** — Replaced all placeholder content with my own: bio, experience, education, projects, skills, and contact info
+- **Content & Data** — Replaced all placeholder content with my own: bio, experience, education, projects, and contact info
 - **Resume Download** — Replaced the Google Drive resume link with a locally hosted PDF for direct download (no third-party dependency)
 - **TypeScript Fixes** — Made optional fields (`secondaryCtaText`, `highlightsFromTopText`) properly typed to prevent build errors when those fields are unused
 - **Hero Section** — Redesigned as a "Hi, I'm Salman" greeting with a typewriter effect cycling through my roles (Backend/Django/FastAPI/Python Developer), a circular profile photo, and a full-viewport layout so the About section only appears on scroll
 - **About Section** — Simplified to a single centered column (photo removed) for better readability
-- **Skills Section** — Replaced the original frontend-leaning stack with my actual stack: Django, DRF, FastAPI, Flask, Node.js, Python, JavaScript, plus new Database (PostgreSQL, MongoDB, MySQL, SQLite) and AI (Agentic AI, Chatbots, LangChain) categories
 - **Projects** — Replaced all sample/template projects with my own: [Notes App](https://github.com/salmanakhtar57/Notes-App) and [OneSpace](https://github.com/salmanakhtar57/OneSpace), shown as icon-based cards linking directly to GitHub (no case-study pages yet); removed the category filter since it no longer applies
 - **Contact Section** — Removed the "Book a Call" Calendly button (was linked to the original author's calendar)
 - **Navbar** — Shows my full name, nav links grouped next to the Contact button, and a light/dark theme toggle
@@ -61,8 +60,7 @@ These features are part of the original template:
 - **Navbar** — Configurable links for job seekers or freelancers
 - **About Section** — Role highlights and a "View My Story" journey modal
 - **Projects Section** — Expandable project list and case study pages
-- **Skills Section** — Interactive universe-style animation with skill logos
-- **Service Section** — Toggleable between Skills and Services view
+- **Service Section** — Shown when the portfolio is set up for freelancing
 - **Contact Section** — Email, location, social icons, and a contact form
 - **Footer** — Social links and navigation
 
