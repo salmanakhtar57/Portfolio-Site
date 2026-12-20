@@ -1,8 +1,6 @@
 "use client";
-import React from "react";
-import Heading from "./Heading";
+import React, { useState } from "react";
 import aboutData from "@/config/user-data/about";
-import SocialLinks from "./SocialLinks";
 import { cn } from "@/helpers/merge-helper";
 
 interface FooterProps {
@@ -10,56 +8,83 @@ interface FooterProps {
   className?: string;
 }
 
-const Footer: React.FC<FooterProps> = ({ portfolioForJob, className }) => {
+const Footer: React.FC<FooterProps> = ({ className }) => {
   const currentYear = new Date().getFullYear();
-  const firstName = aboutData.name.split(" ")[0];
-  const navItems = [
-    "Home",
-    "About",
-    "Projects",
-    portfolioForJob ? "Skills" : "Services",
-  ];
+  const [email, setEmail] = useState("");
 
-  // ScrollTo function
-  const scrollToSection = (id: string) => {
-    const el = document.getElementById(id.toLowerCase());
-    if (!el) return;
-    const yOffset = -80; // adjust for navbar height
-    const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
-    window.scrollTo({ top: y, behavior: "smooth" });
+  const handleSubscribe = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    // TODO: connect to the Substack subscription once the setup is decided.
   };
 
   return (
     <footer className={cn(`w-full mb-16 md:mb-0 ${className}`)}>
-      <div className="max-w-7xl mx-auto py-10 flex flex-col items-center gap-6">
-        {/* Logo / Name */}
-        <Heading as="h2" normalText={firstName} />
+      <div className="mx-auto max-w-5xl px-6">
+        <div className="border-t border-black-light/20 py-10 md:py-14">
+          {/* Both columns share the same three rows (title / text / controls)
+              via subgrid, so everything lines up across the two sides. */}
+          <div className="grid gap-12 md:grid-cols-2 md:grid-rows-[auto_auto_auto] md:gap-x-16 md:gap-y-0">
+            {/* Left: name, copyright, social icons */}
+            <div className="flex flex-col gap-4 md:row-span-3 md:grid md:grid-rows-subgrid md:gap-0">
+              <p className="text-2xl font-bold leading-tight text-foreground md:text-3xl">
+                {aboutData.name}
+              </p>
 
-        {/* Navigation */}
-        <nav className="flex flex-wrap justify-center gap-4 md:gap-8 text-sm tracking-wide text-gray-600 font-medium">
-          {navItems.map((item) => (
-            <button
-              key={item}
-              onClick={() => scrollToSection(item)}
-              className="relative transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.01] hover:text-primary after:absolute after:left-0 after:right-0 after:-bottom-0.5 after:h-px after:origin-center after:scale-x-0 after:bg-primary/40 after:transition-transform after:duration-300 hover:after:scale-x-100"
-            >
-              {item}
-            </button>
-          ))}
-        </nav>
+              <p className="text-base leading-relaxed text-black-light md:pt-3">
+                © {aboutData.name} {currentYear}. All rights reserved.
+              </p>
 
-        {/* Social Icons */}
-        <div className="flex flex-wrap justify-center gap-4">
-          <SocialLinks links={aboutData.socialLinks} />
+              <div className="flex flex-wrap items-center gap-3 md:pt-6">
+                {aboutData.socialLinks.map((social) =>
+                  social.url ? (
+                    <a
+                      key={social.platform}
+                      href={social.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={social.platform}
+                      className="flex h-12 w-12 items-center justify-center rounded-full bg-primary-light text-xl text-foreground transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary hover:text-white"
+                    >
+                      <i className={social.icon} />
+                    </a>
+                  ) : null,
+                )}
+              </div>
+            </div>
+
+            {/* Right: newsletter */}
+            <div className="flex flex-col gap-4 md:row-span-3 md:grid md:grid-rows-subgrid md:gap-0">
+              <h3 className="text-2xl font-bold leading-tight text-foreground md:text-3xl">
+                Subscribe to my newsletter
+              </h3>
+
+              <p className="text-base leading-relaxed text-black-light md:pt-3">
+                Get new articles and updates straight to your inbox.
+              </p>
+
+              <form
+                onSubmit={handleSubscribe}
+                className="flex w-full flex-col gap-3 sm:flex-row md:pt-6"
+              >
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Enter your email"
+                  aria-label="Email address"
+                  className="h-12 min-w-0 flex-1 rounded-full border border-black-light/30 bg-transparent px-5 text-base text-foreground outline-none transition-colors placeholder:text-black-light focus:border-primary"
+                />
+                <button
+                  type="submit"
+                  className="h-12 shrink-0 rounded-full bg-primary px-6 text-base font-semibold text-white transition-colors duration-300 hover:bg-primary-dark"
+                >
+                  Subscribe
+                </button>
+              </form>
+            </div>
+          </div>
         </div>
-
-        {/* Divider */}
-        <div className="w-full h-[0.2px] shadow-sm"></div>
-
-        {/* Copyright */}
-        <p className="text-xs text-gray-500 text-center">
-          © {currentYear} {aboutData.name}. All rights reserved.
-        </p>
       </div>
     </footer>
   );
