@@ -1,7 +1,7 @@
 import { highlightTechs, ProjectIconKey } from "@/config/user-data/projects";
 import aboutData from "@/config/user-data/about";
 import Heading from "./Heading";
-import { ArrowRight, Notebook, SquaresFour } from "phosphor-react";
+import { ArrowRight, GithubLogo, Notebook, SquaresFour } from "phosphor-react";
 import { motion, useReducedMotion } from "framer-motion";
 
 // Icons are resolved here (client-side only) rather than stored as
@@ -18,7 +18,7 @@ interface ProjectCardProps {
   imageUrl?: string;
   icon?: ProjectIconKey;
   iconColor?: string;
-  technologies: string[];
+  technologies?: string[];
   liveUrl?: string;
   githubUrl?: string;
 }
@@ -29,13 +29,12 @@ export default function ProjectCard({
   imageUrl,
   icon,
   iconColor = "#7b2cbf",
-  technologies,
+  technologies = [],
   liveUrl,
   githubUrl,
 }: ProjectCardProps) {
   const Icon = icon ? PROJECT_ICONS[icon] : undefined;
   const reduceMotion = useReducedMotion() ?? false;
-  const externalUrl = liveUrl || githubUrl;
 
   return (
     <motion.div
@@ -91,15 +90,29 @@ export default function ProjectCard({
         </div>
       )}
 
-      {externalUrl && (
-        <a
-          href={externalUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-4 inline-flex w-fit items-center gap-1 text-sm font-medium text-primary hover:underline"
-        >
-          View Details <ArrowRight weight="bold" size={14} />
-        </a>
+      {(liveUrl || githubUrl) && (
+        <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+          {liveUrl && (
+            <a
+              href={liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex w-fit items-center gap-1 text-sm font-medium text-primary hover:underline"
+            >
+              Live Demo <ArrowRight weight="bold" size={14} />
+            </a>
+          )}
+          {githubUrl && (
+            <a
+              href={githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex w-fit items-center gap-1 text-sm font-medium text-primary hover:underline"
+            >
+              <GithubLogo weight="bold" size={14} /> View Code
+            </a>
+          )}
+        </div>
       )}
     </motion.div>
   );

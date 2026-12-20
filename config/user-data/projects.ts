@@ -45,18 +45,19 @@ export const TECH_STACK = {
 export const projects: ProjectItem[] = [
   {
     id: "notes-app",
-    title: "Notes App",
+    title: "Noteway",
     icon: "notebook",
     iconColor: "#6366f1",
     technologies: [
       TECH_STACK.python,
       TECH_STACK.django,
-      TECH_STACK["rest framework"],
+      TECH_STACK.fastapi,
       TECH_STACK.javascript,
     ],
-    githubUrl: "https://github.com/salmanakhtar57/Notes-App",
+    liveUrl: "https://noteway-frontend-etfb1.sevalla.page/",
+    githubUrl: "https://github.com/salmanakhtar57/Life-Knowledge-OS",
     description:
-      "A simple full-stack notes application built with Django REST Framework, allowing users to create, view, update, and delete notes using a clean and responsive frontend.",
+      "Noteway is a personal writing dashboard that brings my Medium and Substack publications together in one place. It syncs articles, tracks publishing activity, generates AI-powered writing suggestions, and provides an AI assistant to explore and answer questions from my writing and knowledge sources.",
   },
   {
     id: "onespace",
@@ -64,9 +65,10 @@ export const projects: ProjectItem[] = [
     icon: "squares-four",
     iconColor: "#14b8a6",
     technologies: [TECH_STACK.python, TECH_STACK.fastapi],
+    liveUrl: "https://your-onespace-live-demo.com", // TODO: replace with real live demo URL
     githubUrl: "https://github.com/salmanakhtar57/OneSpace",
     description:
-      "A simple full-stack personal productivity application built with FastAPI, helping users organize journals, habits, tasks, and daily insights in one place through a clean, scalable, and modular backend architecture.",
+      "A simple full-stack personal productivity application, helping users organize journals, habits, tasks, and daily insights in one place through a clean, scalable, and modular backend architecture.",
   },
 ];
 
