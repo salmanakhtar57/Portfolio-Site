@@ -60,15 +60,15 @@ export const projects: ProjectItem[] = [
       "Noteway is a personal writing dashboard that brings my Medium and Substack publications together in one place. It syncs articles, tracks publishing activity, generates AI-powered writing suggestions, and provides an AI assistant to explore and answer questions from my writing and knowledge sources.",
   },
   {
-    id: "onespace",
-    title: "OneSpace",
+    id: "namespace",
+    title: "Name, Space, Thing",
     icon: "squares-four",
     iconColor: "#14b8a6",
     technologies: [TECH_STACK.python, TECH_STACK.fastapi],
-    liveUrl: "https://your-onespace-live-demo.com", // TODO: replace with real live demo URL
-    githubUrl: "https://github.com/salmanakhtar57/OneSpace",
+    liveUrl: "https://name-thing.netlify.app/",
+    githubUrl: "https://github.com/salmanakhtar57/Name-Thing-Place",
     description:
-      "A simple full-stack personal productivity application, helping users organize journals, habits, tasks, and daily insights in one place through a clean, scalable, and modular backend architecture.",
+      "Name, Place, Animal, Thing & Tech is a simple two-player word game where players race against time to fill in answers starting with the same random letter. Play on one device or compete across two devices using a room code. Choose classic or custom categories, compare answers, find matching words, keep score together, or optionally use AI as a judge.",
   },
 ];
 
