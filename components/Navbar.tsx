@@ -5,7 +5,6 @@ import Button from "./ui/Button";
 import { useState, useEffect, RefObject } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { ArrowLeft } from "phosphor-react";
-import ContactModal from "./modals/ContactModal";
 
 export type NavbarProps = {
   sectionRefs?: Record<string, RefObject<HTMLElement | null>>;
@@ -32,7 +31,6 @@ export default function Navbar({
     ...(portfolioForJob ? [] : ["Services"]),
   ];
   const [activeNav, setActiveNav] = useState("Home"); // Track active link
-  const [isContactOpen, setIsContactOpen] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
 
@@ -139,7 +137,7 @@ export default function Navbar({
                 </Button>
               )}
               <button
-                onClick={() => setIsContactOpen(true)}
+                onClick={() => scrollTo("contact")}
                 className="px-2 py-2 font-medium text-sm md:text-base text-foreground transition-colors duration-300 hover:text-primary md:px-4"
               >
                 Contact
@@ -158,10 +156,6 @@ export default function Navbar({
           </div>
         </div>
       </header>
-      <ContactModal
-        isOpen={isContactOpen}
-        onClose={() => setIsContactOpen(false)}
-      />
     </>
   );
 }

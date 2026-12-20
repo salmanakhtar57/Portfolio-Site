@@ -61,7 +61,7 @@ These features are part of the original template:
 - **About Section** — Role highlights and a work experience timeline
 - **Projects Section** — Expandable project list and case study pages
 - **Service Section** — Shown when the portfolio is set up for freelancing
-- **Contact Section** — Email, location, social icons, and a contact form
+- **Contact Section** — Email and a contact form, shown as its own section above the footer
 - **Footer** — Social links and navigation
 
 ---

@@ -39,6 +39,8 @@ export default function HomePage() {
 
       <ProjectsSection ref={projectsRef} />
 
+      <ContactSection />
+
       {!portfolioForJob && <ServicesSection ref={skillsRef} />}
 
       <Footer portfolioForJob={portfolioForJob} />

@@ -2,12 +2,11 @@
 
 import React, { useEffect, useState } from "react";
 import Heading from "../ui/Heading";
-import { MapPin, Phone, Envelope, Check, X } from "phosphor-react";
+import { Phone, Envelope, Check, X } from "phosphor-react";
 import aboutData from "@/config/user-data/about";
 import Input from "../inputs/Input";
 import Textarea from "../inputs/Textarea";
 import Button from "../ui/Button";
-import SocialLinks from "../ui/SocialLinks";
 import { Reveal, Stagger, StaggerItem } from "../motion/Reveal";
 
 const ContactSection: React.FC = () => {
@@ -37,13 +36,6 @@ const ContactSection: React.FC = () => {
   };
 
   const contactItems = [
-    {
-      key: "location",
-      label: "Address",
-      value: contact.location,
-      icon: MapPin,
-      show: true,
-    },
     {
       key: "phone",
       label: "Book a Call",
@@ -96,13 +88,22 @@ const ContactSection: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="p-2">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid lg:gap-10 gap-4 md:grid-cols-2 items-start">
+    <section id="contact">
+      <div className="max-w-5xl mx-auto px-6 py-8 md:py-14">
+        <div className="text-center mb-8 md:mb-12">
+          <Reveal delay={0.12}>
+            <Heading as="h2" normalText="Get In" highlightText="Touch" />
+          </Reveal>
+        </div>
+
+        <div className="grid gap-8 md:gap-12 md:grid-cols-2 items-start">
           {/* LEFT */}
-          <div className="space-y-8 text-left">
+          <div className="space-y-6 text-left">
             <Reveal>
-              <Heading as="h2" center={false} normalText="Contact" />
+              <p className="text-base md:text-lg leading-relaxed text-black-light">
+                Have a question or want to work together? Send me a message and
+                I&apos;ll get back to you.
+              </p>
             </Reveal>
 
             <Stagger className="space-y-6" amount={0.2}>
@@ -123,26 +124,14 @@ const ContactSection: React.FC = () => {
                   </StaggerItem>
                 ))}
             </Stagger>
-
-            {/* Social - Using Button component */}
-            <Reveal delay={0.12}>
-              <div className="pt-6 border-t border-black/10 dark:border-white/10">
-                <p className="mb-4 font-medium">Follow Me :</p>
-                <div className="flex gap-4">
-                  <SocialLinks
-                    links={aboutData.socialLinks}
-                    size="icon"
-                    variant="secondary"
-                  />
-                </div>
-              </div>
-            </Reveal>
           </div>
 
-          {/* RIGHT FORM (unchanged) */}
+          {/* RIGHT FORM */}
           <Reveal delay={0.08}>
             <div className="bg-primary-light p-4 rounded-2xl">
-              <h3 className="text-lg font-semibold mb-6">Let's work together</h3>
+              <h3 className="text-lg font-semibold mb-6">
+                Let&apos;s work together
+              </h3>
 
               <form className="space-y-2" onSubmit={handleSubmit}>
                 {formFields.map((field) => (
@@ -165,7 +154,6 @@ const ContactSection: React.FC = () => {
                   placeholder="Your Message"
                 />
 
-                {/* Button */}
                 <Button className="w-full" type="submit" disabled={loading}>
                   {loading ? "Sending" : "Send Message"}
                 </Button>

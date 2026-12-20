@@ -67,7 +67,6 @@ export interface AboutData {
   contact: {
     email: string;
     phone?: string; // Optional: can be omitted for privacy
-    location: string;
     preferredMethod: "email" | "phone" | "linkedin";
   };
 }
@@ -204,7 +203,6 @@ const aboutData: AboutData = {
   // ---------- Contact Information ----------
   contact: {
     email: "salmanmaken10@gmail.com",
-    location: "Lahore, Pakistan",
     preferredMethod: "linkedin", // Options: 'email' | 'phone' | 'linkedin' | 'whatsapp'
   },
 };

@@ -154,7 +154,6 @@ const aboutData: AboutData = {
   contact: {
     email: "your.email@example.com",
     phone: "+1 (123) 456-7890", // Optional
-    location: "Your City, Country",
     preferredMethod: "email", // or "phone", "linkedin", "whatsapp"
   },
 };
@@ -359,7 +358,6 @@ interface AboutData {
   contact: {
     email: string;
     phone?: string; // Optional for privacy
-    location: string;
     preferredMethod: "email" | "phone" | "linkedin" | "whatsapp";
   };
 }
