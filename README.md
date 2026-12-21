@@ -1,53 +1,47 @@
-# Salman Akhtar — Personal Portfolio
+# Salman Akhtar — Portfolio
 
 Personal portfolio of Salman Akhtar, a Python backend and AI engineer.
-Live at [salman-akhtar.vercel.app](https://salman-akhtar.vercel.app/).
 
-## Credits
+**Live:** [salman-akhtar.vercel.app](https://salman-akhtar.vercel.app/)
 
-This site started from an open-source portfolio template. Full credit for the original design and architecture goes to its author.
+## Sections
 
-- **Original template:** [Portfolio Reusable Open-Source Template](https://mehak-naqvi.vercel.app/)
-- **Original author:** Mehak Naqvi ([@miss-kniz](https://github.com/miss-kniz))
-
-If the template is useful to you, please star the original repository and support Mehak's work.
-
-## What's on the page
-
-- **Hero** — name, tagline and profile photo
+- **Hero** — name, tagline and photo
 - **About** — short bio
 - **Work** — work experience
 - **Projects** — project cards with Live Demo and View Code links
-- **Contact** — "Want to work with me?" form (name, email, message), sent by email through Resend
+- **Contact** — "Want to work with me?" form, sent by email with Resend
 - **Footer** — social links and a newsletter form that opens my Substack subscribe page
-- **Navbar** — section links and a Resume button that opens the PDF in a new tab
-- **Theme** — light or dark automatically, following the visitor's system setting
 
-## Editing content
+The navbar has section links and a Resume button that opens the PDF in a new tab. The theme follows the visitor's system setting (light or dark).
 
-All content lives in `config/user-data/`:
+## Tech stack
 
-- `about.ts` — name, tagline, bio, experience, social links, contact email, resume and newsletter links
-- `projects.ts` — projects
+Next.js (App Router), TypeScript, Tailwind CSS, Framer Motion, Resend.
 
-The resume is `public/salmanakhtarresume.pdf` (served at `/salmanakhtarresume.pdf`). Replace the file and keep the name to update it.
-
-SEO metadata is in `config/seo.ts`, with the sitemap in `app/sitemap.ts` and `robots.txt` in `app/robots.ts`.
-
-## Running locally
+## Run locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-For a production check: `npm run build` then `npm start`.
+Open [http://localhost:3000](http://localhost:3000).
+
+For a production check, run `npm run build` and then `npm start`.
+
+## Environment variables
 
 Copy `env.example` to `.env.local` and set:
 
-- `RESEND_API_KEY` — needed for the contact form to send email
-- `NEXT_PUBLIC_BASE_URL` — your live site URL (used for SEO and the sitemap)
+| Variable | Purpose |
+| --- | --- |
+| `RESEND_API_KEY` | Sends the contact form emails |
+| `NEXT_PUBLIC_BASE_URL` | Live site URL, used for SEO and the sitemap |
 
-## Tech stack
+## Editing content
 
-Next.js (App Router), TypeScript, Tailwind CSS, Framer Motion, Resend.
+- `config/user-data/about.ts` — name, tagline, bio, experience, social links, contact email, resume and newsletter links
+- `config/user-data/projects.ts` — projects
+- `config/seo.ts` — page title, description and social-share metadata
+- `public/salmanakhtarresume.pdf` — resume (replace the file, keep the name)
