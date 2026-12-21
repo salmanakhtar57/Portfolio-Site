@@ -14,6 +14,7 @@ export default function HomePage() {
   const aboutRef = useRef<HTMLElement>(null);
   const workRef = useRef<HTMLElement>(null);
   const projectsRef = useRef<HTMLElement>(null);
+  const contactRef = useRef<HTMLElement>(null);
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -23,6 +24,7 @@ export default function HomePage() {
           About: aboutRef,
           Work: workRef,
           Projects: projectsRef,
+          Contact: contactRef,
         }}
       />
 
@@ -34,7 +36,7 @@ export default function HomePage() {
 
       <ProjectsSection ref={projectsRef} />
 
-      <ContactSection />
+      <ContactSection ref={contactRef} />
 
       <Footer />
       <BottomNav

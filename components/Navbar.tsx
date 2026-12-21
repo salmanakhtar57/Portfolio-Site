@@ -59,6 +59,16 @@ export default function Navbar({
         }
       }
 
+      // At the very bottom of the page the last section may be too short to
+      // reach the top line, so treat it as active.
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 2;
+      if (atBottom) {
+        const names = Object.keys(sectionRefs || {});
+        current = names[names.length - 1] ?? current;
+      }
+
       setActiveNav(current);
     };
 
@@ -135,7 +145,9 @@ export default function Navbar({
               )}
               <button
                 onClick={() => scrollTo("contact")}
-                className="px-2 py-2 font-medium text-sm md:text-base text-foreground transition-colors duration-300 hover:text-primary md:px-4"
+                className={`px-2 py-2 font-medium text-sm md:text-base transition-colors duration-300 hover:text-primary md:px-4 ${
+                  activeNav === "Contact" ? "text-primary" : "text-foreground"
+                }`}
               >
                 Contact
               </button>

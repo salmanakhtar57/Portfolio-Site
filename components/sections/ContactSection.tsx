@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { forwardRef, Ref, useEffect, useState } from "react";
 import Heading from "../ui/Heading";
 import { Check, X } from "phosphor-react";
 import Input from "../inputs/Input";
@@ -8,7 +8,10 @@ import Textarea from "../inputs/Textarea";
 import Button from "../ui/Button";
 import { Reveal } from "../motion/Reveal";
 
-const ContactSection: React.FC = () => {
+const ContactSection = forwardRef<HTMLElement, object>(function ContactSection(
+  props,
+  ref: Ref<HTMLElement>,
+) {
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -69,7 +72,7 @@ const ContactSection: React.FC = () => {
   };
 
   return (
-    <section id="contact">
+    <section id="contact" ref={ref}>
       <div className="page-container py-8 md:py-14">
         <div className="grid gap-8 md:gap-12 md:grid-cols-2 items-center">
           {/* LEFT */}
@@ -145,6 +148,6 @@ const ContactSection: React.FC = () => {
       )}
     </section>
   );
-};
+});
 
 export default ContactSection;
