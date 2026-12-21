@@ -1,6 +1,6 @@
 "use client";
 import React, { useState } from "react";
-import aboutData from "@/config/user-data/about";
+import aboutData, { newsletterUrl } from "@/config/user-data/about";
 import { cn } from "@/helpers/merge-helper";
 
 interface FooterProps {
@@ -14,11 +14,14 @@ const Footer: React.FC<FooterProps> = ({ className }) => {
 
   const handleSubscribe = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // TODO: connect to the Substack subscription once the setup is decided.
+    const subscribeUrl = `${newsletterUrl}/subscribe?email=${encodeURIComponent(email.trim())}`;
+    window.open(subscribeUrl, "_blank", "noopener,noreferrer");
   };
 
   return (
-    <footer className={cn(`w-full bg-primary-light pb-16 md:pb-0 ${className}`)}>
+    <footer
+      className={cn(`w-full bg-primary-light pb-16 md:pb-0 ${className}`)}
+    >
       <div className="page-container">
         <div className="py-10 md:py-14">
           {/* Both columns share the same three rows (title / text / controls)
@@ -62,26 +65,28 @@ const Footer: React.FC<FooterProps> = ({ className }) => {
                 Get new articles and updates straight to your inbox.
               </p>
 
-              <form
-                onSubmit={handleSubscribe}
-                className="flex w-full flex-col gap-3 sm:flex-row md:pt-6"
-              >
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Enter your email"
-                  aria-label="Email address"
-                  className="h-12 min-w-0 flex-1 rounded-full border border-black-light/30 bg-transparent px-5 text-base text-foreground outline-none transition-colors placeholder:text-black-light focus:border-primary"
-                />
-                <button
-                  type="submit"
-                  className="h-12 shrink-0 rounded-full bg-primary px-6 text-base font-semibold text-white transition-colors duration-300 hover:bg-primary-dark"
+              <div className="md:pt-6">
+                <form
+                  onSubmit={handleSubscribe}
+                  className="flex w-full flex-col gap-3 sm:flex-row"
                 >
-                  Subscribe
-                </button>
-              </form>
+                  <input
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="Enter your email"
+                    aria-label="Email address"
+                    className="h-12 min-w-0 flex-1 rounded-full border border-black-light/30 bg-transparent px-5 text-base text-foreground outline-none transition-colors placeholder:text-black-light focus:border-primary"
+                  />
+                  <button
+                    type="submit"
+                    className="h-12 shrink-0 rounded-full bg-primary px-6 text-base font-semibold text-white transition-colors duration-300 hover:bg-primary-dark"
+                  >
+                    Subscribe
+                  </button>
+                </form>
+              </div>
             </div>
           </div>
         </div>

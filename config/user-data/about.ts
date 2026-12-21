@@ -77,6 +77,8 @@ export const socialLinks = {
   x: "https://x.com/salman_codes"
 };
 
+export const newsletterUrl = "https://salman1.substack.com/";
+
 // PORTFOLIO DATA
 // ========================================
 // 👇 Edit everything below this line 👇
