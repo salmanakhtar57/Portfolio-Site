@@ -8,13 +8,11 @@ import {
 } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { ReactNode } from "react";
-import { cn } from "@/helpers/merge-helper";
 import {
   createFadeUpVariants,
   createPageFadeVariants,
   createStaggerContainerVariants,
   createStaggerItemVariants,
-  createTextRevealVariants,
 } from "./variants";
 
 type RevealProps = {
@@ -31,12 +29,6 @@ type StaggerProps = {
   delay?: number;
   stagger?: number;
   amount?: number;
-};
-
-type TextRevealProps = {
-  text: string;
-  className?: string;
-  delay?: number;
 };
 
 export function RouteTransition({ children }: { children: ReactNode }) {
@@ -121,51 +113,5 @@ export function StaggerItem({
     >
       {children}
     </motion.div>
-  );
-}
-
-export function TextReveal({
-  text,
-  className,
-  delay = 0,
-}: TextRevealProps) {
-  const reduceMotion = useReducedMotion() ?? false;
-  const lines = text.split("\n");
-
-  return (
-    <span className={cn("inline-block", className)}>
-      {lines.map((line, lineIndex) => {
-        const tokens = line.split(/(\s+)/);
-
-        return (
-          <span
-            key={`${line}-${lineIndex}`}
-            className={lineIndex > 0 ? "block" : "inline"}
-          >
-            {tokens.map((token, tokenIndex) => {
-              if (token.trim() === "") {
-                return <span key={`${lineIndex}-${tokenIndex}`}>{token}</span>;
-              }
-
-              return (
-                <motion.span
-                  key={`${lineIndex}-${tokenIndex}`}
-                  className="inline-block will-change-transform"
-                  variants={createTextRevealVariants(
-                    reduceMotion,
-                    delay + lineIndex * 0.08 + tokenIndex * 0.03,
-                  )}
-                  initial="hidden"
-                  whileInView="show"
-                  viewport={{ once: true, amount: 0.8 }}
-                >
-                  {token}
-                </motion.span>
-              );
-            })}
-          </span>
-        );
-      })}
-    </span>
   );
 }

@@ -1,87 +1,53 @@
 # Salman Akhtar — Personal Portfolio
 
-A customized and personalized version of an open-source portfolio template.  
-This is **not** an original project — full credit goes to the original author.
+Personal portfolio of Salman Akhtar, a Python backend and AI engineer.
+Live at [salman-akhtar.vercel.app](https://salman-akhtar.vercel.app/).
 
----
+## Credits
 
-## Table of Contents
+This site started from an open-source portfolio template. Full credit for the original design and architecture goes to its author.
 
-- [About This Version](#about-this-version)
-- [Original Project & Credits](#original-project--credits)
-- [My Customizations](#my-customizations)
-- [Features](#features)
-- [Deployment Status](#deployment-status)
+- **Original template:** [Portfolio Reusable Open-Source Template](https://mehak-naqvi.vercel.app/)
+- **Original author:** Mehak Naqvi ([@miss-kniz](https://github.com/miss-kniz))
 
----
+If the template is useful to you, please star the original repository and support Mehak's work.
 
-## About This Version
+## What's on the page
 
-This repository is a **modified version** of an existing open-source portfolio template. I have customized it with my own content, information, and a few technical improvements to suit my needs as a Python Backend Developer.
+- **Hero** — name, tagline and profile photo
+- **About** — short bio
+- **Work** — work experience
+- **Projects** — project cards with Live Demo and View Code links
+- **Contact** — "Want to work with me?" form (name, email, message), sent by email through Resend
+- **Footer** — social links and a newsletter form that opens my Substack subscribe page
+- **Navbar** — section links and a Resume button that opens the PDF in a new tab
+- **Theme** — light or dark automatically, following the visitor's system setting
 
----
+## Editing content
 
-## Original Project & Credits
+All content lives in `config/user-data/`:
 
-**Original Template:** [Portfolio Reusable Open-Source Template](https://mehak-naqvi.vercel.app/)  
-**Original Author:** Mehak Naqvi  
-**GitHub:** [@miss-kniz](https://github.com/miss-kniz)
-**Email:** mehak313naqvi@gmail.com  
-**LinkedIn:** https://www.linkedin.com/in/miss-kniz  
+- `about.ts` — name, tagline, bio, experience, social links, contact email, resume and newsletter links
+- `projects.ts` — projects
 
-> All design, architecture, and template code belongs to the original author.  
-> If this template is useful to you, please star the original repository and support Mehak's work.
+The resume is `public/salmanakhtarresume.pdf` (served at `/salmanakhtarresume.pdf`). Replace the file and keep the name to update it.
 
----
+SEO metadata is in `config/seo.ts`, with the sitemap in `app/sitemap.ts` and `robots.txt` in `app/robots.ts`.
 
-## My Customizations
+## Running locally
 
-The following changes were made to the original template:
+```bash
+npm install
+npm run dev
+```
 
-- **Content & Data** — Replaced all placeholder content with my own: bio, experience, projects, and contact info
-- **Resume Download** — Replaced the Google Drive resume link with a locally hosted PDF for direct download (no third-party dependency)
-- **TypeScript Fixes** — Made optional fields (`secondaryCtaText`, `highlightsFromTopText`) properly typed to prevent build errors when those fields are unused
-- **Hero Section** — Simplified to my name and a one-line tagline, with a circular profile photo and a full-viewport layout so the About section only appears on scroll
-- **About Section** — Simplified to a single centered column (photo removed) for better readability
-- **Projects** — Replaced all sample/template projects with my own: [Notes App](https://github.com/salmanakhtar57/Notes-App) and [OneSpace](https://github.com/salmanakhtar57/OneSpace), shown as icon-based cards linking directly to GitHub (no case-study pages yet); removed the category filter since it no longer applies
-- **Contact Section** — Removed the "Book a Call" Calendly button (was linked to the original author's calendar)
-- **Navbar** — Shows my full name, plain-text nav links and Contact, plus an outlined Resume download button
-- **Theme** — Light/dark theme follows the visitor's OS/browser setting automatically (no manual toggle)
-- **SEO Metadata** — Title, description, keywords, and Open Graph tags updated to reflect me and my stack instead of the original author (see note in [Deployment Status](#deployment-status) about the URLs still in there)
-- **Social Links** — Updated all social links to my profiles (LinkedIn, GitHub, Medium, Twitter, Instagram)
+For a production check: `npm run build` then `npm start`.
 
----
+Copy `env.example` to `.env.local` and set:
 
-## Features
+- `RESEND_API_KEY` — needed for the contact form to send email
+- `NEXT_PUBLIC_BASE_URL` — your live site URL (used for SEO and the sitemap)
 
-These features are part of the original template:
+## Tech stack
 
-- **Hero Section** — Animated heading and quick work showcase
-- **Navbar** — Configurable links for job seekers or freelancers
-- **About Section** — Role highlights and a work experience timeline
-- **Projects Section** — Expandable project list and case study pages
-- **Service Section** — Shown when the portfolio is set up for freelancing
-- **Contact Section** — A simple "Want to work with me?" form (name, email, message) shown as its own section above the footer
-- **Footer** — Social links and navigation
-
----
-
-## Deployment Status
-
-| Item         | Status            |
-|--------------|-------------------|
-| Live Demo    | [salman-akhtar.vercel.app](https://salman-akhtar.vercel.app/) |
-| Hosting      | Vercel            |
-| Domain       | Vercel-provided subdomain |
-| CI/CD        | Automatic deploys via Vercel on push |
-
-> `config/seo.ts`, the structured-data block in `app/layout.tsx`, and `lib/site.ts`'s `BASE_URL` fallback now all point to `https://salman-akhtar.vercel.app/` — canonical link, Open Graph URL, and preview image all reference my own domain and photo instead of the original template's.
-
----
-
-## Tech Stack
-
-- **Framework:** Next.js (App Router)
-- **Language:** TypeScript
-- **Styling:** Tailwind CSS
-- **Animations:** Framer Motion
+Next.js (App Router), TypeScript, Tailwind CSS, Framer Motion, Resend.

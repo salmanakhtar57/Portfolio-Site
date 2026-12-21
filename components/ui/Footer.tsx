@@ -4,7 +4,6 @@ import aboutData, { newsletterUrl } from "@/config/user-data/about";
 import { cn } from "@/helpers/merge-helper";
 
 interface FooterProps {
-  portfolioForJob?: boolean;
   className?: string;
 }
 
@@ -14,7 +13,7 @@ const Footer: React.FC<FooterProps> = ({ className }) => {
 
   const handleSubscribe = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const subscribeUrl = `${newsletterUrl}/subscribe?email=${encodeURIComponent(email.trim())}`;
+    const subscribeUrl = `${newsletterUrl.replace(/\/+$/, "")}/subscribe?email=${encodeURIComponent(email.trim())}`;
     window.open(subscribeUrl, "_blank", "noopener,noreferrer");
   };
 

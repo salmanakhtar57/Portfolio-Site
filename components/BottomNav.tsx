@@ -3,14 +3,12 @@ import { NavbarProps } from "./Navbar";
 
 export default function BottomNav({
   sectionRefs,
-  portfolioForJob = true,
 }: NavbarProps) {
   const navItems = [
     "Home",
     "About",
     "Work",
     "Projects",
-    ...(portfolioForJob ? [] : ["Services"]),
   ];
   const [activeNav, setActiveNav] = useState("Home"); // Track active link
 

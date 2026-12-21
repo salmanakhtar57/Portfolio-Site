@@ -2,8 +2,7 @@
 
 import { forwardRef, Ref } from "react";
 import Heading from "../ui/Heading";
-import { SimplePara } from "../ui/SubHeadingContainer";
-import Button from "../ui/Button";
+import SimplePara from "../ui/SimplePara";
 import aboutData from "@/config/user-data/about";
 import { Reveal, Stagger, StaggerItem } from "../motion/Reveal";
 
@@ -72,23 +71,6 @@ const AboutSection = forwardRef<HTMLElement, object>(
                 </StaggerItem>
               ))}
             </Stagger>
-
-            {aboutMe.aboutSecondaryCTA && (
-              <Reveal delay={0.3}>
-                <div className="flex flex-wrap gap-2 justify-start">
-                  <Button
-                    variant={"secondary"}
-                    onClick={aboutMe.aboutSecondaryCTA.onClick}
-                    className="mt-2"
-                  >
-                    {aboutMe.aboutSecondaryCTA.text}{" "}
-                    <i
-                      className={`${aboutMe.aboutSecondaryCTA.icon} text-2xl align-middle`}
-                    ></i>
-                  </Button>
-                </div>
-              </Reveal>
-            )}
           </div>
         </section>
       </>

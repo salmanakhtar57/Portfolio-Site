@@ -1,41 +1,41 @@
 import { Metadata } from "next";
+import { BASE_URL } from "@/lib/site";
+
+const title = "Salman Akhtar | Python Backend & AI Engineer";
+const description =
+  "Salman Akhtar is a Python backend and AI engineer based in Lahore, Pakistan, building scalable APIs and LLM-powered applications with Django, FastAPI, and LangChain.";
 
 export const metadataSEO: Metadata = {
-  title: "Salman Akhtar | Python Backend Engineer (Django, FastAPI, DRF)",
-  description:
-    "Salman Akhtar is a Python backend developer based in Lahore, Pakistan, specializing in Django, FastAPI, DRF, and scalable backend architecture for startups and growing products.",
-  keywords: [
-    "Salman Akhtar",
-    "Salman",
-    "Akhtar",
-    "Backend Engineer Lahore",
-    "Python Backend Developer",
-    "Top Python developer Pakistan",
-    "Top Django developer",
-    "Top FastAPI developer",
-    "Django REST Framework Developer",
-    "Python Backend Developer Pakistan",
-    "Backend Architecture Expert",
-    "Scalable API Developer",
-  ],
+  metadataBase: new URL(BASE_URL),
+  title,
+  description,
   alternates: {
-    canonical: "https://salman-akhtar.vercel.app",
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
   openGraph: {
-    title: "Salman Akhtar Portfolio",
-    description:
-      "Python Backend Engineer specializing in Django, FastAPI, DRF, and scalable backend architecture.",
-    url: "https://salman-akhtar.vercel.app",
-    siteName: "Salman Akhtar Portfolio",
+    title,
+    description,
+    url: BASE_URL,
+    siteName: "Salman Akhtar",
     images: [
       {
-        url: "https://salman-akhtar.vercel.app/photo-gallery/my-picture.png",
-        width: 1200,
-        height: 630,
-        alt: "Salman Akhtar - Backend Engineer",
+        url: "/photo-gallery/my-picture.png",
+        width: 1149,
+        height: 1369,
+        alt: "Salman Akhtar - Python Backend & AI Engineer",
       },
     ],
     locale: "en_PK",
     type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title,
+    description,
+    images: ["/photo-gallery/my-picture.png"],
   },
 };

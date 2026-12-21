@@ -8,7 +8,6 @@ import { ArrowLeft } from "phosphor-react";
 
 export type NavbarProps = {
   sectionRefs?: Record<string, RefObject<HTMLElement | null>>;
-  portfolioForJob?: boolean;
   showNavLinks?: boolean;
   navBgOpacity?: string;
   fixed?: boolean;
@@ -17,7 +16,6 @@ export type NavbarProps = {
 
 export default function Navbar({
   sectionRefs,
-  portfolioForJob = true,
   showNavLinks = true,
   fixed = true,
   navBgOpacity = "bg-background/30 shadow-sm backdrop-blur-sm border-b border-gray-100",
@@ -28,7 +26,6 @@ export default function Navbar({
     "About",
     "Work",
     "Projects",
-    ...(portfolioForJob ? [] : ["Services"]),
   ];
   const [activeNav, setActiveNav] = useState("Home"); // Track active link
   const pathname = usePathname();

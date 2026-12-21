@@ -4,6 +4,7 @@ import "remixicon/fonts/remixicon.css";
 import Script from "next/script";
 import { metadataSEO } from "@/config/seo";
 import { RouteTransition } from "@/components/motion/Reveal";
+import { BASE_URL } from "@/lib/site";
 
 export const metadata: Metadata = metadataSEO;
 
@@ -26,12 +27,12 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Person",
-              name: "Salman AKhtar",
+              name: "Salman Akhtar",
               alternateName: "salman-akhtar",
-              url: "https://salman-akhtar.vercel.app",
+              url: BASE_URL,
               image:
-                "https://salman-akhtar.vercel.app/photo-gallery/my-picture.png",
-              jobTitle: "Backend Engineer",
+                `${BASE_URL}/photo-gallery/my-picture.png`,
+              jobTitle: "Python Backend & AI Engineer",
               worksFor: {
                 "@type": "Organization",
                 name: "WanderCode",
@@ -46,7 +47,7 @@ export default function RootLayout({
                 "https://github.com/salmanakhtar57",
               ],
               description:
-                "Backend developer specializing in Python, Django, FastAPI, PostgreSQL, and RESTful APIs.",
+                "Python backend and AI engineer specializing in Django, FastAPI, PostgreSQL, LLM applications, and RESTful APIs.",
             }),
           }}
         />

@@ -6,9 +6,7 @@ import ContactSection from "@/components/sections/ContactSection";
 import ExperienceSection from "@/components/sections/ExperienceSection";
 import HeroSection from "@/components/sections/HeroSection";
 import ProjectsSection from "@/components/sections/ProjectsSection";
-import ServicesSection from "@/components/sections/ServicesSection";
 import Footer from "@/components/ui/Footer";
-import { portfolioForJob } from "@/config/user-data/about";
 import { useRef } from "react";
 
 export default function HomePage() {
@@ -16,7 +14,6 @@ export default function HomePage() {
   const aboutRef = useRef<HTMLElement>(null);
   const workRef = useRef<HTMLElement>(null);
   const projectsRef = useRef<HTMLElement>(null);
-  const skillsRef = useRef<HTMLElement>(null);
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -26,12 +23,10 @@ export default function HomePage() {
           About: aboutRef,
           Work: workRef,
           Projects: projectsRef,
-          Skills: skillsRef,
         }}
-        portfolioForJob={portfolioForJob}
       />
 
-      <HeroSection ref={homeRef} portfolioForJob={portfolioForJob} />
+      <HeroSection ref={homeRef} />
 
       <AboutSection ref={aboutRef} />
 
@@ -41,18 +36,14 @@ export default function HomePage() {
 
       <ContactSection />
 
-      {!portfolioForJob && <ServicesSection ref={skillsRef} />}
-
-      <Footer portfolioForJob={portfolioForJob} />
+      <Footer />
       <BottomNav
         sectionRefs={{
           Home: homeRef,
           About: aboutRef,
           Work: workRef,
           Projects: projectsRef,
-          Skills: skillsRef,
         }}
-        portfolioForJob={portfolioForJob}
       />
     </div>
   );

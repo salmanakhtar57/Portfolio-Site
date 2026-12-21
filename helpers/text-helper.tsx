@@ -1,35 +1,5 @@
 import React from "react";
 
-export const highlightText = (
-  text: string | undefined,
-  highlightColor: string,
-  highlightedWords?: string[],
-) => {
-  if (!text) return null;
-  if (!highlightedWords || highlightedWords.length === 0) return text;
-
-  // Escape special regex characters
-  const escapedWords = highlightedWords.map((word) =>
-    word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
-  );
-
-  const regex = new RegExp(`(${escapedWords.join("|")})`, "gi");
-
-  const parts = text.split(regex);
-
-  return parts.map((part, index) => {
-    const isHighlighted = highlightedWords.some(
-      (word) => word.toLowerCase() === part.toLowerCase(),
-    );
-
-    return (
-      <span key={index} className={isHighlighted ? highlightColor : ""}>
-        {part}
-      </span>
-    );
-  });
-};
-
 export const formatText = (text: string) => {
   return text.split("\n").map((line, i) => (
     <React.Fragment key={i}>

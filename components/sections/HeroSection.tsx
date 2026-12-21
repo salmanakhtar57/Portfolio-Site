@@ -1,17 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { Star } from "phosphor-react";
-import SubHeadingContainer from "../ui/SubHeadingContainer";
 import aboutData from "@/config/user-data/about";
 import { forwardRef, Ref } from "react";
-import { highlightText } from "@/helpers/text-helper";
 import { Reveal } from "../motion/Reveal";
 
-const HeroSection = forwardRef<HTMLElement, { portfolioForJob: boolean }>(
-  ({ portfolioForJob }, ref: Ref<HTMLElement>) => {
-    const { showCurtain, topText, highlightsFromTopText, hero, name } =
-      aboutData;
+const HeroSection = forwardRef<HTMLElement, object>(
+  (props, ref: Ref<HTMLElement>) => {
+    const { showCurtain, hero, name } = aboutData;
 
     return (
       <section
@@ -46,51 +42,6 @@ const HeroSection = forwardRef<HTMLElement, { portfolioForJob: boolean }>(
           <div className="flex flex-col-reverse md:flex-row items-center justify-between gap-10 md:gap-16">
             {/* Text */}
             <div className="flex-1 flex flex-col items-center md:items-start text-center md:text-left space-y-6 md:space-y-8">
-              {/* Trust Badge */}
-              {topText && (
-                <Reveal delay={0.05}>
-                  <SubHeadingContainer>
-                    {portfolioForJob ? (
-                      <div className="flex items-center justify-center gap-2">
-                        <span className="p-1 bg-green-500 rounded-full"></span>
-                        <p className="tracking-wider">
-                          {highlightText(
-                            topText,
-                            "text-green-500",
-                            highlightsFromTopText,
-                          )}
-                        </p>
-                      </div>
-                    ) : (
-                      <div className="flex flex-col items-center gap-2 relative justify-center">
-                        <span className="hidden md:inline-block py-1 px-2 rounded-full bg-white">
-                          <Star
-                            weight="fill"
-                            className="w-4 h-4 text-yellow-500"
-                          />
-                        </span>
-
-                        <Star
-                          weight="fill"
-                          className="text-yellow-500 w-5 h-5"
-                        />
-
-                        <div className="md:hidden absolute -top-5 flex text-yellow-500 text-lg">
-                          <Star weight="fill" />
-                          <Star weight="fill" />
-                        </div>
-
-                        {highlightText(
-                          topText,
-                          "text-green-500",
-                          highlightsFromTopText,
-                        )}
-                      </div>
-                    )}
-                  </SubHeadingContainer>
-                </Reveal>
-              )}
-
               {/* Name */}
               <Reveal delay={0.16}>
                 <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.05] tracking-tight">

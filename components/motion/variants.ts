@@ -79,24 +79,3 @@ export const createStaggerItemVariants = (
     },
   },
 });
-
-export const createTextRevealVariants = (
-  reduceMotion: boolean,
-  delay = 0,
-): Variants => ({
-  hidden: {
-    opacity: reduceMotion ? 1 : 0,
-    y: reduceMotion ? 0 : 10,
-    filter: reduceMotion ? "none" : "blur(3px)",
-  },
-  show: {
-    opacity: 1,
-    y: 0,
-    filter: "blur(0px)",
-    transition: {
-      duration: duration(reduceMotion, 0.55),
-      delay: reduceMotion ? 0 : delay,
-      ease: calmEase,
-    },
-  },
-});
