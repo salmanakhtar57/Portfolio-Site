@@ -41,7 +41,7 @@ The following changes were made to the original template:
 - **Content & Data** — Replaced all placeholder content with my own: bio, experience, projects, and contact info
 - **Resume Download** — Replaced the Google Drive resume link with a locally hosted PDF for direct download (no third-party dependency)
 - **TypeScript Fixes** — Made optional fields (`secondaryCtaText`, `highlightsFromTopText`) properly typed to prevent build errors when those fields are unused
-- **Hero Section** — Redesigned as a "Hi, I'm Salman" greeting with a typewriter effect cycling through my roles (Backend/Django/FastAPI/Python Developer), a circular profile photo, and a full-viewport layout so the About section only appears on scroll
+- **Hero Section** — Simplified to my name and a one-line tagline, with a circular profile photo and a full-viewport layout so the About section only appears on scroll
 - **About Section** — Simplified to a single centered column (photo removed) for better readability
 - **Projects** — Replaced all sample/template projects with my own: [Notes App](https://github.com/salmanakhtar57/Notes-App) and [OneSpace](https://github.com/salmanakhtar57/OneSpace), shown as icon-based cards linking directly to GitHub (no case-study pages yet); removed the category filter since it no longer applies
 - **Contact Section** — Removed the "Book a Call" Calendly button (was linked to the original author's calendar)

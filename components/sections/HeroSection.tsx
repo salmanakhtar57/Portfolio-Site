@@ -3,18 +3,15 @@
 import Image from "next/image";
 import { Star } from "phosphor-react";
 import SubHeadingContainer from "../ui/SubHeadingContainer";
-import Typewriter from "../ui/Typewriter";
 import aboutData from "@/config/user-data/about";
 import { forwardRef, Ref } from "react";
 import { highlightText } from "@/helpers/text-helper";
-import { Reveal, TextReveal } from "../motion/Reveal";
+import { Reveal } from "../motion/Reveal";
 
 const HeroSection = forwardRef<HTMLElement, { portfolioForJob: boolean }>(
   ({ portfolioForJob }, ref: Ref<HTMLElement>) => {
-    const { showCurtain, topText, highlightsFromTopText, hero, title, name } =
+    const { showCurtain, topText, highlightsFromTopText, hero, name } =
       aboutData;
-    const firstName = name.split(" ")[0];
-    const roles = hero.roles && hero.roles.length > 0 ? hero.roles : [title];
 
     return (
       <section
@@ -94,24 +91,28 @@ const HeroSection = forwardRef<HTMLElement, { portfolioForJob: boolean }>(
                 </Reveal>
               )}
 
-              {/* Greeting */}
+              {/* Name */}
               <Reveal delay={0.16}>
-                <div className="leading-tight text-3xl md:text-4xl lg:text-5xl font-bold">
-                  <p>
-                    Hi, I&apos;m{" "}
-                    <span className="text-primary">{firstName}</span>
-                  </p>
-                  <p className="mt-1">
-                    and I&apos;m a{" "}
-                    <Typewriter words={roles} className="text-primary" />
-                  </p>
-                </div>
+                <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.05] tracking-tight">
+                  {name}
+                </h1>
+                <div className="mx-auto mt-5 h-1 w-20 rounded-full bg-primary md:mx-0" />
               </Reveal>
 
-              {/* Subheading */}
+              {/* Tagline */}
               <Reveal delay={0.26}>
-                <p className="md:text-xl font-serif text-black-light max-w-xl">
-                  <TextReveal text={hero.heroPara} delay={0.24} />
+                <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-serif text-xl text-black-light md:justify-start md:text-2xl">
+                  {hero.heroPara.split("|").map((item, index) => (
+                    <span key={index} className="flex items-center gap-3">
+                      {index > 0 && (
+                        <span
+                          aria-hidden
+                          className="h-1.5 w-1.5 rounded-full bg-primary"
+                        />
+                      )}
+                      {item.trim()}
+                    </span>
+                  ))}
                 </p>
               </Reveal>
             </div>
