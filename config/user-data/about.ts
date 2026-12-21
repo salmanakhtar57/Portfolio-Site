@@ -10,6 +10,11 @@ export interface SocialLink {
   icon: string;
 }
 
+export interface HobbiesItem {
+  label: string;
+  link?: string;
+}
+
 export interface ExperienceItem {
   role: string;
   company?: string; // Optional: can be omitted if freelancing
@@ -20,9 +25,15 @@ export interface ExperienceItem {
 export interface AboutData {
   // Personal Info
   name: string;
+  title: string;
   showCurtain: boolean; // Show decorative curtains in Hero section
+  topText?: string; // Optional: small text above name/title in Hero section
+  highlightsFromTopText?: string[]; // Words from topText to highlight (optional)
   // Hero Section
   hero: {
+    headline: string;
+    highlightedWords?: string[]; // Optional: words in headline to highlight
+    primaryCtaText: string;
     primaryCtaLink: string;
     heroPara: string;
   };
@@ -31,10 +42,21 @@ export interface AboutData {
   aboutMe: {
     heading: { normalText: string; highlightedText?: string }; // wrap words in {braces} to highlight them
     paragraphs: string[];
+    skills: string[];
+    interests: string[];
+    aboutSecondaryCTA?: {
+      text: string;
+      icon?: string; // optional
+      onClick?: () => void; // optional
+    };
   };
 
   // Experience Section (Career)
   experience: ExperienceItem[];
+
+  // Personal
+
+  hobbies: HobbiesItem[];
 
   // Social Links
   socialLinks: SocialLink[];
@@ -42,6 +64,8 @@ export interface AboutData {
   // Contact Info
   contact: {
     email: string;
+    phone?: string; // Optional: can be omitted for privacy
+    preferredMethod: "email" | "phone" | "linkedin";
   };
 }
 
@@ -59,13 +83,22 @@ export const newsletterUrl = "https://salman1.substack.com/";
 // ========================================
 // 👇 Edit everything below this line 👇
 
+export const portfolioForJob = true; // can be for freelancing the service section and others will work
+
 const aboutData: AboutData = {
   // ---------- Basic Info ----------
   name: "Salman Akhtar",
+  title: "Backend Engineer",
   showCurtain: true, // Set to false to hide decorative curtains in Hero section
+
+  // topText: "Available for Remote Opportunities",
+  // highlightsFromTopText: ["Remote Opportunities"],
 
   // ---------- Hero Section ----------
   hero: {
+    headline: "Building Scalable Backend Systems for Modern Web Applications",
+    highlightedWords: ["Scalable Backend", "Web Applications"],
+    primaryCtaText: "Download Resume",
     primaryCtaLink: "https://salman-akhtar.vercel.app/salmanakhtarresume.pdf",
     heroPara:
       "Python Developer | AI Enthusiast | Lifelong Learner",
@@ -81,6 +114,15 @@ const aboutData: AboutData = {
       "I have experience working with backend systems, REST APIs, database driven applications, agentic workflows, and AI automations. I've worked on integrating LLMs, designing RAG pipelines, building intelligent retrieval systems, automating business processes, and connecting different services through APIs. My primary technologies include Python, Django, FastAPI, PostgreSQL, MongoDB, LangChain, OpenAI, Claude, Multi Agent Workflows, Docker, and AWS.",
       "Outside of work, I enjoy exploring new technologies, experimenting with AI tools, and building side projects to learn new concepts. I also like attending tech meetups and community events, connecting with other developers, exchanging ideas, and learning about what others are building. I also read books, join book clubs and write on substack."
     ],
+    skills: ["React", "TypeScript", "TailwindCSS", "Node.js", "Next.js"],
+    interests: ["Open Source", "Tech Writing", "UI/UX Design"],
+    // aboutSecondaryCTA: {
+    //   text: "Connect on",
+    //   icon: "ri-linkedin-box-fill",
+    //   onClick: () => {
+    //     window.open(socialLinks.linkedin, "_blank");
+    //   },
+    // },
   },
 
   // ---------- Work Experience ----------
@@ -106,6 +148,15 @@ const aboutData: AboutData = {
         "Developed AI-powered chatbot solutions, implemented RESTful APIs, and integrated LangChain for advanced conversational AI capabilities.",
       period: "Dec 2023 - Nov 2024",
     },
+  ],
+
+  // ---------- Personal Interests/Hobbies ----------
+  hobbies: [
+    { label: "Writing", link: "" },
+    { label: "Reading Books", link: "" },
+    { label: "Exploring Agentic AI", link: "" },
+    { label: "Learning new tech", link: "" },
+    { label: "Scrolling LinkedIn", link: "https://www.linkedin.com/in/salman-akhtar-09a210198/" },
   ],
 
   // ---------- Social Media Links ----------
@@ -141,6 +192,7 @@ const aboutData: AboutData = {
   // ---------- Contact Information ----------
   contact: {
     email: "salmanmaken10@gmail.com",
+    preferredMethod: "linkedin", // Options: 'email' | 'phone' | 'linkedin' | 'whatsapp'
   },
 };
 
