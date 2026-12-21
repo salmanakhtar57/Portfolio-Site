@@ -41,11 +41,10 @@ export interface AboutData {
 
   // About Me Section
   aboutMe: {
-    heading: { normalText: string; highlightedText: string };
+    heading: { normalText: string; highlightedText?: string }; // wrap words in {braces} to highlight them
     paragraphs: string[];
     skills: string[];
     interests: string[];
-    highlightedAboutRole: string[];
     aboutSecondaryCTA?: {
       text: string;
       icon?: string; // optional
@@ -113,20 +112,15 @@ const aboutData: AboutData = {
   // ---------- About Me Section ----------
   aboutMe: {
     heading: {
-      normalText: "From curious learner",
-      highlightedText: "to backend {Developer}",
+      normalText: "Hey there! I'm Salman, a Software Engineer and AI Engineer and Computer Science graduate from COMSATS University."
     },
     paragraphs: [
-      "I'm Salman, a Python Backend Developer who enjoys building backend systems and solving real world problems. I like working with APIs, databases, and backend architecture, especially when improving performance or creating clean and scalable solutions.",
-      "When I'm not coding, I enjoy reading books, attending different events, and learning from new people and experiences. I also enjoy spending quiet evenings with a cup of tea, thinking about ideas, and sharing my thoughts and learnings online."
+      "I'm passionate about building backend applications, AI powered solutions, and intelligent automation systems. I enjoy solving real world problems by combining backend development with AI. My work involves building AI agents, LLM based applications, chatbots, RAG systems, and integrating AI capabilities into existing applications and business workflows.",
+      "I have experience working with backend systems, REST APIs, database driven applications, agentic workflows, and AI automations. I've worked on integrating LLMs, designing RAG pipelines, building intelligent retrieval systems, automating business processes, and connecting different services through APIs. My primary technologies include Python, Django, FastAPI, PostgreSQL, MongoDB, LangChain, OpenAI, Claude, Multi Agent Workflows, Docker, and AWS.",
+      "Outside of work, I enjoy exploring new technologies, experimenting with AI tools, and building side projects to learn new concepts. I also like attending tech meetups and community events, connecting with other developers, exchanging ideas, and learning about what others are building. I also read books, join book clubs and write on substack."
     ],
     skills: ["React", "TypeScript", "TailwindCSS", "Node.js", "Next.js"],
     interests: ["Open Source", "Tech Writing", "UI/UX Design"],
-    highlightedAboutRole: [
-      "Python Backend Engineer",
-      "Scalable API Developer",
-      "Django / FastAPI Developer",
-    ],
     // aboutSecondaryCTA: {
     //   text: "Connect on",
     //   icon: "ri-linkedin-box-fill",

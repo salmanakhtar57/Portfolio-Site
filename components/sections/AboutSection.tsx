@@ -18,11 +18,15 @@ const AboutSection = forwardRef<HTMLElement, object>(
       return (
         <SimplePara
           key={index}
-          className={`mt-${index === 0 ? "2" : "1"} font-light`}
+          className="max-w-none mx-0 text-lg md:text-xl leading-relaxed font-light"
         >
           {parts.map((part, idx) => {
             if (part.startsWith("{") && part.endsWith("}")) {
-              return <strong key={idx}>{part.slice(1, -1)}</strong>;
+              return (
+                <strong key={idx} className="font-semibold text-foreground">
+                  {part.slice(1, -1)}
+                </strong>
+              );
             }
             return part;
           })}
@@ -42,31 +46,32 @@ const AboutSection = forwardRef<HTMLElement, object>(
               <Heading
                 as="h2"
                 center={false}
-                normalText={aboutMe.heading.normalText}
-                highlightText={aboutMe.heading.highlightedText}
+                className="!text-3xl md:!text-4xl lg:!text-5xl !font-semibold !leading-tight"
+                normalText={aboutMe.heading.normalText
+                  .split(/(\{[^}]+\})/)
+                  .map((part, idx) =>
+                    part.startsWith("{") && part.endsWith("}") ? (
+                      <span key={idx} className="text-primary">
+                        {part.slice(1, -1)}
+                      </span>
+                    ) : (
+                      part
+                    ),
+                  )}
+                highlightText={aboutMe.heading.highlightedText?.replace(
+                  /[{}]/g,
+                  "",
+                )}
               />
             </Reveal>
 
-            <Stagger className="space-y-3 mt-4 max-w-4xl text-left">
+            <Stagger className="mt-6 md:mt-8 w-full space-y-5 text-left">
               {aboutMe.paragraphs.map((paragraph, index) => (
                 <StaggerItem key={index}>
                   {renderParagraph(paragraph, index)}
                 </StaggerItem>
               ))}
             </Stagger>
-
-            <Reveal delay={0.24}>
-              <Stagger className="flex gap-2 mt-4 flex-wrap justify-start">
-                {aboutMe.highlightedAboutRole.map((title, index) => (
-                  <StaggerItem
-                    key={index}
-                    className="text-xs font-medium px-2 py-1 rounded-md bg-black-light/10 text-primary"
-                  >
-                    {title}
-                  </StaggerItem>
-                ))}
-              </Stagger>
-            </Reveal>
 
             {aboutMe.aboutSecondaryCTA && (
               <Reveal delay={0.3}>
@@ -84,10 +89,8 @@ const AboutSection = forwardRef<HTMLElement, object>(
                 </div>
               </Reveal>
             )}
-
           </div>
         </section>
-
       </>
     );
   },

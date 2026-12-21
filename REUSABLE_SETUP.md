@@ -116,7 +116,6 @@ const aboutData: AboutData = {
     paragraphs: ["First paragraph about yourself", "Second paragraph"],
     skills: ["React", "TypeScript", "Node.js"],
     interests: ["Open Source", "Tech Writing"],
-    highlightedAboutRole: ["Your", "Main", "Roles"],
   },
 
   // Experience (jobs you've had) - shown on the main page under About
@@ -343,7 +342,6 @@ interface AboutData {
     paragraphs: string[];
     skills: string[];
     interests: string[];
-    highlightedAboutRole: string[];
     aboutSecondaryCTA?: {
       text: string;
       icon?: string;
