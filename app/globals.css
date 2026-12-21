@@ -40,6 +40,15 @@
   --font-serif: var(--font-serif);
 }
 
+/* One shared content width + side padding for the navbar and every section,
+   so left/right edges line up from top to bottom of the page. */
+@utility page-container {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1200px;
+  padding-inline: 1.5rem;
+}
+
 body {
   background: var(--background);
   color: rgb(var(--foreground));

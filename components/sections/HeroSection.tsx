@@ -45,8 +45,8 @@ const HeroSection = forwardRef<HTMLElement, { portfolioForJob: boolean }>(
           </>
         )}
 
-        <div className="container mx-auto px-2 relative z-10 my-4 md:my-8">
-          <div className="flex flex-col-reverse md:flex-row items-center justify-between gap-10 md:gap-16 max-w-6xl mx-auto">
+        <div className="page-container relative z-10 my-4 md:my-8">
+          <div className="flex flex-col-reverse md:flex-row items-center justify-between gap-10 md:gap-16">
             {/* Text */}
             <div className="flex-1 flex flex-col items-center md:items-start text-center md:text-left space-y-6 md:space-y-8">
               {/* Trust Badge */}

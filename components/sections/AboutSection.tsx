@@ -33,20 +33,21 @@ const AboutSection = forwardRef<HTMLElement, object>(
     return (
       <>
         <section
-          className="bg-primary-light py-8 md:py-14 px-4 mt-2"
+          className="bg-primary-light py-8 md:py-14 mt-2"
           id="about"
           ref={ref}
         >
-          <div className="max-w-3xl mx-auto flex flex-col items-center text-center">
+          <div className="page-container flex flex-col items-start text-left">
             <Reveal delay={0.12}>
               <Heading
                 as="h2"
+                center={false}
                 normalText={aboutMe.heading.normalText}
                 highlightText={aboutMe.heading.highlightedText}
               />
             </Reveal>
 
-            <Stagger className="space-y-3 mt-4 text-left">
+            <Stagger className="space-y-3 mt-4 max-w-4xl text-left">
               {aboutMe.paragraphs.map((paragraph, index) => (
                 <StaggerItem key={index}>
                   {renderParagraph(paragraph, index)}
@@ -55,7 +56,7 @@ const AboutSection = forwardRef<HTMLElement, object>(
             </Stagger>
 
             <Reveal delay={0.24}>
-              <Stagger className="flex gap-2 mt-4 flex-wrap justify-center">
+              <Stagger className="flex gap-2 mt-4 flex-wrap justify-start">
                 {aboutMe.highlightedAboutRole.map((title, index) => (
                   <StaggerItem
                     key={index}
@@ -69,7 +70,7 @@ const AboutSection = forwardRef<HTMLElement, object>(
 
             {aboutMe.aboutSecondaryCTA && (
               <Reveal delay={0.3}>
-                <div className="flex flex-wrap gap-2 justify-center">
+                <div className="flex flex-wrap gap-2 justify-start">
                   <Button
                     variant={"secondary"}
                     onClick={aboutMe.aboutSecondaryCTA.onClick}

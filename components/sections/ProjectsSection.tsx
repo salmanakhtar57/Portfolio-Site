@@ -37,7 +37,7 @@ const ProjectsSection = forwardRef<HTMLElement, object>(
     // -----------------------------
     return (
       <section id="projects" ref={ref} className="bg-primary-light">
-        <div className="max-w-5xl mx-auto px-6 py-8 md:py-14">
+        <div className="page-container py-8 md:py-14">
           {/* HEADER */}
           <div className="text-center mb-8 md:mb-12">
             <Heading
@@ -48,14 +48,14 @@ const ProjectsSection = forwardRef<HTMLElement, object>(
           </div>
 
           {/* PROJECT GRID */}
-          <div className="flex flex-wrap justify-center gap-8">
+          <div className="grid gap-8 md:grid-cols-2">
             {filteredProjects.map((project, index) => {
               const isHidden = !showAll && index >= defaultCount;
 
               return (
                 <div
                   key={project.id}
-                  className={`w-full sm:w-[340px] ${isHidden ? "sr-only" : "block"}`} // sr-only keeps it in DOM but invisible
+                  className={isHidden ? "sr-only" : "block"} // sr-only keeps it in DOM but invisible
                 >
                   <ProjectCard {...project} />
                 </div>

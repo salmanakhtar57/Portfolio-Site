@@ -2,15 +2,13 @@
 
 import React, { useEffect, useState } from "react";
 import Heading from "../ui/Heading";
-import { Phone, Envelope, Check, X } from "phosphor-react";
-import aboutData from "@/config/user-data/about";
+import { Check, X } from "phosphor-react";
 import Input from "../inputs/Input";
 import Textarea from "../inputs/Textarea";
 import Button from "../ui/Button";
-import { Reveal, Stagger, StaggerItem } from "../motion/Reveal";
+import { Reveal } from "../motion/Reveal";
 
 const ContactSection: React.FC = () => {
-  const { contact } = aboutData;
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -35,29 +33,12 @@ const ContactSection: React.FC = () => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const contactItems = [
-    {
-      key: "phone",
-      label: "Book a Call",
-      value: contact.phone,
-      icon: Phone,
-      show: !!contact.phone,
-    },
-    {
-      key: "email",
-      label: "Email",
-      value: contact.email,
-      icon: Envelope,
-      show: true,
-    },
-  ];
-
   const formFields = [
     {
       name: "name",
       type: "text",
       placeholder: "Your Name",
-      required: false,
+      required: true,
     },
     {
       name: "email",
@@ -89,51 +70,34 @@ const ContactSection: React.FC = () => {
 
   return (
     <section id="contact">
-      <div className="max-w-5xl mx-auto px-6 py-8 md:py-14">
-        <div className="text-center mb-8 md:mb-12">
-          <Reveal delay={0.12}>
-            <Heading as="h2" normalText="Get In" highlightText="Touch" />
-          </Reveal>
-        </div>
-
-        <div className="grid gap-8 md:gap-12 md:grid-cols-2 items-start">
+      <div className="page-container py-8 md:py-14">
+        <div className="grid gap-8 md:gap-12 md:grid-cols-2 items-center">
           {/* LEFT */}
-          <div className="space-y-6 text-left">
-            <Reveal>
-              <p className="text-base md:text-lg leading-relaxed text-black-light">
-                Have a question or want to work together? Send me a message and
-                I&apos;ll get back to you.
+          <div className="text-left">
+            <Reveal delay={0.12}>
+              <Heading
+                as="h2"
+                center={false}
+                normalText="Want to"
+                highlightText="work with me?"
+              />
+            </Reveal>
+            <Reveal delay={0.18}>
+              <p className="mt-4 text-base md:text-lg leading-relaxed text-black-light">
+                Have an opportunity or an idea in mind? Tell me about it and
+                let&apos;s build something great together.
               </p>
             </Reveal>
-
-            <Stagger className="space-y-6" amount={0.2}>
-              {contactItems
-                .filter((item) => item.show)
-                .map(({ key, label, value, icon: Icon }) => (
-                  <StaggerItem key={key} className="flex items-start gap-4">
-                    <div className="h-10 w-10 flex items-center justify-center rounded-full bg-primary-light text-primary">
-                      <Icon size={18} weight="regular" />
-                    </div>
-
-                    <div>
-                      <p className="font-semibold">{label}</p>
-                      <p className="text-sm text-black-light break-all">
-                        {value}
-                      </p>
-                    </div>
-                  </StaggerItem>
-                ))}
-            </Stagger>
           </div>
 
-          {/* RIGHT FORM */}
+          {/* RIGHT */}
           <Reveal delay={0.08}>
-            <div className="bg-primary-light p-4 rounded-2xl">
-              <h3 className="text-lg font-semibold mb-6">
-                Let&apos;s work together
+            <div className="rounded-2xl bg-primary-light p-5 md:p-6">
+              <h3 className="mb-5 text-xl font-semibold text-foreground">
+                Send me a message
               </h3>
 
-              <form className="space-y-2" onSubmit={handleSubmit}>
+              <form className="space-y-3" onSubmit={handleSubmit}>
                 {formFields.map((field) => (
                   <Input
                     key={field.name}
@@ -150,8 +114,9 @@ const ContactSection: React.FC = () => {
                   name="message"
                   value={form.message}
                   onChange={handleChange}
-                  rows={4}
+                  rows={5}
                   placeholder="Your Message"
+                  required
                 />
 
                 <Button className="w-full" type="submit" disabled={loading}>

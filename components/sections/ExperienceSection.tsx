@@ -14,7 +14,7 @@ const ExperienceSection = forwardRef<HTMLElement, object>(
 
     return (
       <section id="work" ref={ref}>
-        <div className="max-w-5xl mx-auto px-6 py-8 md:py-14">
+        <div className="page-container py-8 md:py-14">
           <div className="text-center mb-8 md:mb-12">
             <Reveal delay={0.12}>
               <Heading

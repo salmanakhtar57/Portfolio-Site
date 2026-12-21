@@ -101,11 +101,11 @@ export default function Navbar({
       <header
         className={`${fixed && "fixed top-0 z-50"} w-full  ${navBgOpacity}`}
       >
-        <div className="container mx-auto  px-4 py-3 flex justify-between items-center max-w-7xl">
+        <div className="page-container py-3 flex justify-between items-center">
           {/* Home */}
           <button
             onClick={goHome}
-            className="px-4 py-2 font-medium text-sm md:text-base text-foreground transition-colors duration-300 hover:text-primary"
+            className="py-2 pr-4 font-medium text-sm md:text-base text-foreground transition-colors duration-300 hover:text-primary"
           >
             Home
           </button>

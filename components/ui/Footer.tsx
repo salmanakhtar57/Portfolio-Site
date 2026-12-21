@@ -19,7 +19,7 @@ const Footer: React.FC<FooterProps> = ({ className }) => {
 
   return (
     <footer className={cn(`w-full bg-primary-light pb-16 md:pb-0 ${className}`)}>
-      <div className="mx-auto max-w-5xl px-6">
+      <div className="page-container">
         <div className="py-10 md:py-14">
           {/* Both columns share the same three rows (title / text / controls)
               via subgrid, so everything lines up across the two sides. */}
