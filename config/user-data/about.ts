@@ -99,7 +99,7 @@ const aboutData: AboutData = {
     headline: "Building Scalable Backend Systems for Modern Web Applications",
     highlightedWords: ["Scalable Backend", "Web Applications"],
     primaryCtaText: "Download Resume",
-    primaryCtaLink: "https://portfoliolink.com/salmanakhtarresume.pdf",
+    primaryCtaLink: "https://salman-akhtar.vercel.app/salmanakhtarresume.pdf",
     heroPara:
       "Python Developer | AI Enthusiast | Lifelong Learner",
   },
