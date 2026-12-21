@@ -145,7 +145,7 @@ export default function Navbar({
               {aboutData.hero.primaryCtaLink && (
                 <a
                   href={aboutData.hero.primaryCtaLink}
-                  download
+                  target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center rounded-full border border-primary px-4 py-1.5 text-sm font-semibold text-primary transition-colors duration-300 hover:bg-primary hover:text-white md:text-base"
                 >
